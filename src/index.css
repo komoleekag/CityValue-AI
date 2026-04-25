@@ -32,12 +32,22 @@ body {
   background-color: var(--bg-color);
   background-image: 
     radial-gradient(circle at 15% 50%, var(--bg-gradient-1), transparent 25%),
-    radial-gradient(circle at 85% 30%, #15172b, transparent 25%);
+    radial-gradient(circle at 85% 30%, #15172b, transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.05), transparent 40%);
+  background-attachment: fixed;
   color: var(--text-main);
   font-size: 15px;
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 h1, h2, h3, h4, h5, h6, .outfit-font {
@@ -70,16 +80,20 @@ h1, h2, h3, h4, h5, h6, .outfit-font {
 /* ─── Glass Utils ─────────────────────────────────────────────────────────── */
 .glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: var(--radius-md);
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+  overflow: hidden;
 }
 
-.glass-card:hover { /* Slight lift */
-  border-color: rgba(255,255,255,0.12);
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.1);
 }
 
 .section {
@@ -274,6 +288,12 @@ h1, h2, h3, h4, h5, h6, .outfit-font {
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   padding: 4px;
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.8; box-shadow: 0 0 15px var(--accent-primary-glow); }
+  50% { opacity: 1; box-shadow: 0 0 30px var(--accent-primary-glow); }
 }
 
 .score-good { --c1: #10b981; --c2: #059669; }
