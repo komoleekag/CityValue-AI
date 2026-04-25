@@ -59,7 +59,7 @@ export default function App() {
       <div className="gradient-bg"></div>
       <header className="header fade-in">
         <div className="header-tag">India Cost Analyzer</div>
-        <h1>Hidden Cost of Living</h1>
+        <h1>CityValue AI</h1>
         <p>
           Rent is just the start. Discover your true monthly spend — including
           commute time, food, and lifestyle trade-offs entirely in real-time.
