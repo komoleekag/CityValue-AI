@@ -3,7 +3,8 @@ import { useState, useRef, useEffect } from "react";
 export default function Chatbot({ resultData }) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { sender: "ai", text: "Hi there! I'm your True Cost AI Assistant. Ask me about your rent, commute, or savings strategy." }
+    { sender: "ai", text: "Hi there! I'm your True Cost AI Assistant. I operate completely locally in your browser!" },
+    { sender: "ai", type: "poll", text: "Quick Poll: What is currently your biggest financial pain point?", options: ["Housing / Rent", "Daily Commute", "Food & Lifestyle"], answered: false }
   ]);
   const [input, setInput] = useState("");
   const endOfMessagesRef = useRef(null);
@@ -25,6 +26,22 @@ export default function Chatbot({ resultData }) {
     // Simulate AI thinking delay
     setTimeout(() => {
       const response = generateChatResponse(userMsg.toLowerCase(), resultData);
+      setMessages(prev => [...prev, { sender: "ai", text: response }]);
+    }, 600);
+  };
+
+  const handlePollClick = (index, option) => {
+    setMessages(prev => {
+      const newM = [...prev];
+      newM[index] = { ...newM[index], answered: true, text: newM[index].text + ` (You voted: ${option})` };
+      return newM;
+    });
+
+    setMessages(prev => [...prev, { sender: "user", text: `I struggle mostly with ${option}.` }]);
+    
+    // Simulate AI answer to poll
+    setTimeout(() => {
+      const response = generateChatResponse(option.toLowerCase(), resultData);
       setMessages(prev => [...prev, { sender: "ai", text: response }]);
     }, 600);
   };
@@ -137,7 +154,7 @@ export default function Chatbot({ resultData }) {
           {messages.map((msg, i) => (
             <div key={i} style={{
               alignSelf: msg.sender === "user" ? "flex-end" : "flex-start",
-              maxWidth: "80%",
+              maxWidth: msg.type === "poll" ? "90%" : "80%",
               background: msg.sender === "user" ? "var(--accent-primary)" : "rgba(255,255,255,0.08)",
               padding: "10px 14px",
               borderRadius: "16px",
@@ -148,6 +165,30 @@ export default function Chatbot({ resultData }) {
               color: "white"
             }}>
               {msg.text}
+              
+              {msg.type === "poll" && !msg.answered && (
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "12px" }}>
+                  {msg.options.map((opt, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handlePollClick(i, opt)}
+                      style={{
+                        background: "rgba(139, 92, 246, 0.2)",
+                        border: "1px solid rgba(139, 92, 246, 0.4)",
+                        color: "#c4b5fd",
+                        padding: "8px",
+                        borderRadius: "8px",
+                        cursor: "pointer",
+                        fontSize: "12px",
+                        textAlign: "left",
+                        transition: "all 0.2s"
+                      }}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
           <div ref={endOfMessagesRef} />

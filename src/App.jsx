@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import InputForm from "./components/InputForm";
 import Chatbot from "./components/Chatbot";
-import { ScoreHero, RentIndicator, MetricsGrid, TimeVisual, AIInsight, VerdictPanel, CityOverview } from "./components/ResultComponents";
+import { ScoreHero, RentIndicator, MetricsGrid, TimeVisual, AIInsight, VerdictPanel, CityOverview, CostHeatmap } from "./components/ResultComponents";
 import BreakdownChart from "./components/BreakdownChart";
 import ComparisonTable from "./components/ComparisonTable";
 import { calcCosts, compareAllCities, getVerdict } from "./utils/calculator";
@@ -75,6 +75,7 @@ export default function App() {
             <ScoreHero result={resultData.costs} />
             <RentIndicator result={resultData.costs} />
             <MetricsGrid result={resultData.costs} />
+            <CostHeatmap result={resultData.costs} inputs={inputs} />
             <div className="chart-table-row">
               <BreakdownChart result={resultData.costs} />
             </div>

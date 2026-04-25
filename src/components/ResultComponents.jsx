@@ -1,4 +1,5 @@
 import { fmtINR } from "../utils/calculator";
+import { CITY_DATA, LOCALITY_LABELS } from "../data/cityData";
 
 // ─── ScoreHero ────────────────────────────────────────────────────────────────
 export function ScoreHero({ result }) {
@@ -81,6 +82,70 @@ export function MetricsGrid({ result }) {
         </div>
       ))}
     </div>
+  );
+}
+
+// ─── CostHeatmap ─────────────────────────────────────────────────────────────
+export function CostHeatmap({ result, inputs }) {
+  const city = CITY_DATA[inputs.cityKey];
+  if (!city) return null;
+
+  const tiers = ["center", "mid", "suburb"];
+  const lsIndex = inputs.lifestyleKey === "frugal" ? 0 : inputs.lifestyleKey === "moderate" ? 1 : 2;
+  const foodCost = city.food[lsIndex];
+  const hourlyRate = inputs.hourlyRate;
+
+  // Calculate heatmap stats for this city
+  const heatData = tiers.map((tier, i) => {
+    const rent = city.rent[i];
+    const timeHrDaily = city.commute[tier] * 2;
+    const timeCost = Math.round(timeHrDaily * 22 * hourlyRate);
+    const transport = city.metro + city.autoSupplement[i];
+    const total = rent + foodCost + transport + timeCost + city.utilities[tier];
+    return { tier, label: LOCALITY_LABELS[tier].split(" ")[0] , total, rent, timeCost };
+  });
+
+  const maxTotal = Math.max(...heatData.map(d => d.total));
+  const minTotal = Math.min(...heatData.map(d => d.total));
+
+  const getColor = (val) => {
+    // Normalize mapping from green (cheap) to red (expensive)
+    const ratio = (val - minTotal) / (maxTotal - minTotal || 1);
+    if (ratio < 0.33) return "rgba(16, 185, 129, 0.4)"; // Green
+    if (ratio < 0.66) return "rgba(245, 158, 11, 0.4)"; // Yellow
+    return "rgba(239, 68, 68, 0.4)"; // Red
+  };
+
+  return (
+    <section className="heatmap-section section glass-card">
+      <div className="section-title">Micro-Location Cost Heatmap</div>
+      <p style={{ fontSize: "12px", color: "var(--text-muted)", marginBottom: "1rem" }}>
+        Visualizing Total True Cost (Rent + Food + Transport + Hidden Time Opportunity Cost) across {city.name} tiers.
+      </p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px" }}>
+        {heatData.map(d => (
+          <div key={d.tier} style={{
+            background: getColor(d.total),
+            border: `1px solid ${getColor(d.total).replace("0.4", "0.8")}`,
+            borderRadius: "12px",
+            padding: "1.5rem",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            transition: "transform 0.2s"
+          }}>
+            <h4 style={{ margin: "0 0 10px 0", fontSize: "14px", color: "white" }}>{d.label}</h4>
+            <div style={{ fontSize: "20px", fontWeight: "bold", color: "white" }}>{fmtINR(d.total)}</div>
+            <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.7)", marginTop: "8px" }}>
+              Rent: {fmtINR(d.rent)} <br/>
+              Time: {fmtINR(d.timeCost)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
