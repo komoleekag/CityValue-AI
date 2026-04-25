@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import InputForm from "./components/InputForm";
+import Chatbot from "./components/Chatbot";
 import { ScoreHero, RentIndicator, MetricsGrid, TimeVisual, AIInsight, VerdictPanel, CityOverview } from "./components/ResultComponents";
 import BreakdownChart from "./components/BreakdownChart";
 import ComparisonTable from "./components/ComparisonTable";
@@ -104,6 +105,8 @@ export default function App() {
           </div>
         )}
       </main>
+
+      <Chatbot resultData={resultData} />
 
       <footer style={{
         marginTop: "4rem",
