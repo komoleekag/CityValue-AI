@@ -1,0 +1,30 @@
+{
+  "name": "hidden-cost-of-living-india",
+  "version": "1.0.0",
+  "description": "Analyze the true cost of living in Indian cities — beyond just rent. Combines financial, commute, food, and lifestyle costs into a single actionable score.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "chart.js": "^4.4.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "vite": "^5.0.0"
+  },
+  "keywords": [
+    "india",
+    "cost-of-living",
+    "finance",
+    "relocation",
+    "salary",
+    "react",
+    "claude-api"
+  ],
+  "author": "Tisha Nimje, Komoleeka Gostu, Sahil Jadhav",
+  "license": "MIT"
+}
